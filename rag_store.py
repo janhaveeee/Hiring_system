@@ -7,10 +7,14 @@ index = faiss.IndexFlatL2(DIMENSION)
 resume_texts = []
 resume_skills_list = []
 
+resume_texts = []
+
 def add_resume(embedding, resume_text, resume_skills):
     index.add(np.array([embedding]).astype("float32"))
-    resume_texts.append(resume_text)
-    resume_skills_list.append(resume_skills)
+    resume_texts.append({
+        "text": resume_text,
+        "skills": resume_skills
+    })
 
 def retrieve_top_k(jd_embedding, k=3):
     D, I = index.search(
